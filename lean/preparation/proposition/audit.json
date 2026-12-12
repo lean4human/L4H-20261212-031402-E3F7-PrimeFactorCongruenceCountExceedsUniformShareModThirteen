@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime factor list of one is empty and its length is zero. Repeated primes increase the length once for every copy.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The filter subtracts the total prime factor count from the integer candidate before applying divisibility.",
+      "definitions": "The length of the natural prime factor list counts a prime once per occurrence in the factorization, as in Sun's abstract.",
+      "dependencies": "The correspondence uses Mathlib's natural prime factor list and the length of that list.",
+      "hypotheses": "The closed interval starts at one, so every input to the prime factor count is a positive natural number.",
+      "nonvacuity": "One and four are within the candidate interval at the inclusive threshold. They illustrate the empty list and a repeated prime.",
+      "quantifiers": "The definition is used for every positive integer in the counting interval at each admissible real cutoff.",
+      "scope_and_credit": "Sun distinguishes the total count from the distinct-prime count in the abstract. The total count is the one used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stated integer threshold itself is included. Values below it lie outside the hypothesis.",
+      "clause": "real-cutoff",
+      "conclusion": "The comparison applies at every real cutoff satisfying the lower bound, including nonintegral values.",
+      "definitions": "The cutoff is the real upper endpoint of the count and is also the real numerator in the uniform share.",
+      "dependencies": "The quantifier and threshold use the real type and its order. No auxiliary threshold or additional hypothesis appears.",
+      "hypotheses": "The lower bound uses exactly six million nine hundred forty-three thousand three hundred three, with equality allowed.",
+      "nonvacuity": "The threshold is a real witness satisfying the lower-bound hypothesis, and larger real cutoffs such as the threshold plus one half also satisfy it.",
+      "quantifiers": "The target universally binds one real cutoff and requires the inequality whenever the inclusive lower bound holds.",
+      "scope_and_credit": "Sun's page eight assigns this exact cutoff to modulus thirteen in Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is included before filtering. An integer cutoff is included and a fractional cutoff rounds down for the count.",
+      "clause": "positive-integer-range",
+      "conclusion": "The interval therefore enumerates exactly the positive integer candidates at or below the original real cutoff.",
+      "definitions": "A natural candidate belongs to the closed interval exactly when it is at least one and at most the natural floor of the cutoff.",
+      "dependencies": "The counting domain is implemented by Mathlib's finite closed natural interval and natural floor.",
+      "hypotheses": "Every admissible cutoff is positive, so its natural floor has the expected integer rounding interpretation on this domain.",
+      "nonvacuity": "At the threshold the interval contains one and the threshold itself, so the enumerated domain is nonempty.",
+      "quantifiers": "For each admissible real cutoff the finite set enumerates all integer candidates in the positive range.",
+      "scope_and_credit": "This is the positive integer summation convention in Sun's setup, made explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has factor count zero and gives difference one, so it fails. Fifteen has factor count two and gives difference thirteen, so it is selected.",
+      "clause": "modulus-thirteen-filter",
+      "conclusion": "The filter retains precisely the positive candidates that satisfy Sun's congruence condition.",
+      "definitions": "Thirteen divides the integer candidate minus its total factor count exactly when the two integers have the same residue modulo thirteen.",
+      "dependencies": "The filter uses Mathlib's prime factor list along with integer subtraction and integer divisibility.",
+      "hypotheses": "The predicate uses the fixed modulus from the source and casts the two natural quantities to integers before subtraction.",
+      "nonvacuity": "Both one and fifteen lie in every admissible interval and give different outcomes under the divisibility predicate.",
+      "quantifiers": "The divisibility predicate is applied to each candidate from the finite positive integer interval.",
+      "scope_and_credit": "The divisor and the order of the difference follow the explicitly listed modulus thirteen case on Sun's page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality does not satisfy the strict comparison. At fractional cutoffs, the floor applies to the candidate interval and the quotient uses the full real cutoff.",
+      "clause": "strict-comparison",
+      "conclusion": "Lean places the real quotient on the smaller side of a strict comparison, which gives the manuscript's strict greater direction for the count.",
+      "definitions": "The left quantity in the manuscript is the finite cardinality of the filtered set. Lean casts that count to the real numbers.",
+      "dependencies": "The comparison requires finite-set cardinality, its real cast, real division by thirteen and the real strict order.",
+      "hypotheses": "The only cutoff condition is the inclusive threshold, with the positive candidate range and congruence built into the count.",
+      "nonvacuity": "The comparison is defined at the threshold itself, since the filtered interval is finite and the modulus in the real denominator is positive.",
+      "quantifiers": "Every real cutoff satisfying the threshold hypothesis is required to satisfy this same strict inequality.",
+      "scope_and_credit": "The count is strictly greater in Sun's modulus thirteen clause. Sun assigns a separate less-than inequality to modulus four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d568a7dfc49d9659b423c65af54c071cd0f3c5f9e61a4cfddcb5fd8603ad853",
+  "repository": "lean4human/L4H-20261212-031402-E3F7-PrimeFactorCongruenceCountExceedsUniformShareModThirteen",
+  "reviewer_operation": "site-review-58XXDzoxG45rGdBSv_lvCRjo433ISegteNizDySV1HY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract on page one supplies the prime factor count with multiplicity. Page eight includes thirteen in the strict greater branch of Conjecture One dot Two and lists its fixed cutoff. The manuscript and target preserve the definition at one, the universal real cutoff with its endpoint, the positive counting domain, the congruence filter and the strict comparison against the real quotient. These clauses cover the whole explicitly stated modulus thirteen case.",
+  "source_digest": "b2b70628d4b00b510ec5ddf042d801f3e05153775a76959b1d1c12899735755f",
+  "target_id": "proposition"
+}
