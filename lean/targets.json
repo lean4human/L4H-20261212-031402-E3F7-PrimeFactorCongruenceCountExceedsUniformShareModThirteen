@@ -24,6 +24,30 @@
           "value": "该猜想研究从明确阈值起，按素因子重数筛选出的同余类计数能否在每个实数截点都严格超过均匀分布基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower cutoff is included. An integral cutoff includes its endpoint. A fractional cutoff uses its floor for enumeration and the original real cutoff in the quotient.",
+        "correspondence": {
+          "conclusion": "The resulting cardinality, viewed as a real number, strictly exceeds one thirteenth of the real cutoff.",
+          "correspondence": "The closed interval from one to the natural floor enumerates exactly the candidate integers. The filter implements integer divisibility and the strict comparison places the real quotient on the smaller side.",
+          "definitions": "The prime factor list contains each occurrence of a prime. Its length is zero at one. The congruence is expressed as integer divisibility of the signed difference.",
+          "hypotheses": "The cutoff is any real number at least the stated threshold, and the candidate indices are positive integers at most that cutoff.",
+          "reviewer": "site-review-RqCXx1MeifFGp4f2lIqSU3znBuXbhDInDr5_WxPUU84",
+          "scope": "The target covers the modulus thirteen clause, with its own inclusive cutoff explicitly stated in Sun’s conjecture.",
+          "source_statement": "Sun defines the total prime factor count in the abstract. On page eight, he lists thirteen in the strict greater branch of Conjecture One dot Two and states its own cutoff."
+        },
+        "dependencies": "The Lean target uses Mathlib definitions for natural floor, finite interval, prime factor list, integer divisibility, cardinality and real casts.",
+        "domains": "The cutoff and comparison are real. The indices and factor totals are natural numbers. Both inputs to the subtraction are cast to the integers for divisibility.",
+        "evidence": {
+          "audit_sha256": "88c6ca6897a10812577d6373dd40226b0c32bde2522bf955fa6fd93f2996f6af",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9300522bc43746e9c908185072b6f0dd1fea2f9d1fc63c4d45c047e39fbe3382"
+        },
+        "nonvacuity": "The threshold satisfies the hypothesis and gives a finite interval that already contains one before the filter.",
+        "preparer": "site-publication-610238014b3ca02d6efba2249b4573586350d366",
+        "reviewer": "site-review-RqCXx1MeifFGp4f2lIqSU3znBuXbhDInDr5_WxPUU84",
+        "source_sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44",
+        "target_digest": "3a6ce1421038bf150d52890440d933e2eaac8a9165160d490f8cc4981a1b61d3"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "610238014b3ca02d6efba2249b4573586350d366",
         "sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a6ce1421038bf150d52890440d933e2eaac8a9165160d490f8cc4981a1b61d3"
     }
   }
