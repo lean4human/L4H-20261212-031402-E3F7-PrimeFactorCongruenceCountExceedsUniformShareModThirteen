@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031402-E3F7-PrimeFactorCongruenceCountExceedsUniformShareModThirteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$. Does the following strict inequality hold for every real $x\\ge 6{,}943{,}303$?\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ and } 13\\mid(k-\\Omega(k))\\}>\\frac{x}{13}.$$",
+          "title": "Sun’s conjecture on the prime factor congruence count modulo thirteen",
+          "value": "The conjecture asks whether a prime factor congruence count stays strictly above its uniform share at every real cutoff from a specified threshold onward."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，令 $\\Omega(k)$ 为按重数计的素因子个数，并约定 $\\Omega(1)=0$。对每个实数 $x\\ge 6{,}943{,}303$，下列严格不等式是否成立？\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ 且 } 13\\mid(k-\\Omega(k))\\}>\\frac{x}{13}.$$",
+          "title": "孙智伟关于模十三素因子同余计数的猜想",
+          "value": "该猜想研究从明确阈值起，按素因子重数筛选出的同余类计数能否在每个实数截点都严格超过均匀分布基准。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section One, page eight, Conjecture One dot Two, the case of modulus thirteen. 第一节第八页，猜想一点二中模数为十三的情形。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the fixed-modulus inequality based on computations and gave the cutoff in the conjecture. 孙智伟依据计算提出该固定模数的不等式，并在猜想中给出阈值。",
+        "revision": "e8cb2980464335ae90723cb50c8d1cd32908faf3",
+        "sha256": "b2b70628d4b00b510ec5ddf042d801f3e05153775a76959b1d1c12899735755f"
+      },
+      "state": "preparing",
+      "target_digest": "f2049ed9dc0e30711076f8123c8b6e95b5aec47e65633d83ddfd38b200c6d46f"
+    }
+  }
 }
