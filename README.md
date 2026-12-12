@@ -1,3 +1,21 @@
+# Sun’s conjecture on the prime factor congruence count modulo thirteen
+
+## Original statement
+
+Let $\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\Omega(1)=0$. Does the following strict inequality hold for every real $x\ge 6{,}943{,}303$?
+
+$$\#\{k\in\mathbb{Z}_{>0}: k\le x \text{ and } 13\mid(k-\Omega(k))\}>\frac{x}{13}.$$
+
+## Source or original work
+
+Zhi-Wei Sun, On a pair of zeta functions, arXiv version thirteen, 20 October 2016. Section One, page eight, Conjecture One dot Two, the case of modulus thirteen.
+
+## Definitions and assumptions
+
+The cutoff satisfies $x\in\mathbb{R}$ and $x\ge 6{,}943{,}303$. The count ranges over positive integers $k$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
