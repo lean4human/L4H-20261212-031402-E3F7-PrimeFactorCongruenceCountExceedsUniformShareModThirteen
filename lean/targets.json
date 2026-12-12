@@ -24,6 +24,30 @@
           "value": "该猜想研究从明确阈值起，按素因子重数筛选出的同余类计数能否在每个实数截点都严格超过均匀分布基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower cutoff is included. An integral cutoff includes its endpoint, and a fractional cutoff retains the same count as its floor while the quotient uses the original cutoff. One is in the counting range with zero factors and fails the divisibility test.",
+        "correspondence": {
+          "conclusion": "The cardinality of the selected positive integers, viewed as a real number, is strictly greater than one thirteenth of the real cutoff.",
+          "correspondence": "The closed natural interval from one to the natural floor enumerates exactly the positive integers up to the real cutoff. The filter carries out integer divisibility, and the strict Lean comparison places the real quotient on the smaller side.",
+          "definitions": "The length of the prime factor list counts each prime occurrence, including repeats. The list is empty at one. Integer divisibility of the difference implements the congruence.",
+          "hypotheses": "The single universally quantified cutoff is real and at least the stated threshold. The counted integers are positive and at most that cutoff.",
+          "reviewer": "site-review-58XXDzoxG45rGdBSv_lvCRjo433ISegteNizDySV1HY",
+          "scope": "The source explicitly poses this independently meaningful modulus thirteen clause of the conjecture with its fixed cutoff. Sun's adjacent eventual question and the cases for other moduli have distinct scopes.",
+          "source_statement": "The abstract on page one defines the total prime factor count. Conjecture One dot Two on page eight explicitly includes modulus thirteen in its strict greater branch and assigns it the cutoff six million nine hundred forty-three thousand three hundred three."
+        },
+        "dependencies": "The target uses Mathlib's natural floor, interval, prime factor list, integer divisibility, cardinality and real casts. The proposition requires no extra hypothesis or earlier theorem of the paper.",
+        "domains": "The cutoff and final comparison are real. The candidate indices form a finite set of natural numbers, and the filter evaluates divisibility after casting into the integers.",
+        "evidence": {
+          "audit_sha256": "b841adeff9b0f53ed9c22a60c9fd5f21bed93fc514b29661ec513b243bdc2735",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d568a7dfc49d9659b423c65af54c071cd0f3c5f9e61a4cfddcb5fd8603ad853"
+        },
+        "nonvacuity": "The real number equal to the cutoff satisfies the sole hypothesis. The natural interval at every admissible cutoff includes one, so the filter genuinely acts on positive candidate integers.",
+        "preparer": "site-publication-e8cb2980464335ae90723cb50c8d1cd32908faf3",
+        "reviewer": "site-review-58XXDzoxG45rGdBSv_lvCRjo433ISegteNizDySV1HY",
+        "source_sha256": "b2b70628d4b00b510ec5ddf042d801f3e05153775a76959b1d1c12899735755f",
+        "target_digest": "f2049ed9dc0e30711076f8123c8b6e95b5aec47e65633d83ddfd38b200c6d46f"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "e8cb2980464335ae90723cb50c8d1cd32908faf3",
         "sha256": "b2b70628d4b00b510ec5ddf042d801f3e05153775a76959b1d1c12899735755f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f2049ed9dc0e30711076f8123c8b6e95b5aec47e65633d83ddfd38b200c6d46f"
     }
   }
