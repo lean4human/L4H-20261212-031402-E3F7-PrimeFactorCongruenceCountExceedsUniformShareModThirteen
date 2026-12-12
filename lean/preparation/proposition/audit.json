@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One has an empty prime factor list. Every repetition of a prime adds an entry to the list.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The list length is the factor total subtracted from the integer index to form the congruence test.",
+      "definitions": "The prime factor list includes repeated prime occurrences, so its length matches the total in the abstract.",
+      "dependencies": "The explicit natural binder selects natural prime factorization, whose list length is cast into the integers.",
+      "hypotheses": "The interval starts at one, which restricts factorization to positive indices as in the source definition.",
+      "nonvacuity": "The interval contains one at the stated threshold, so the definition has an admissible positive input.",
+      "quantifiers": "The factor total is evaluated for every natural index in the interval at each admissible real cutoff.",
+      "scope_and_credit": "The abstract of Sun’s paper defines the multiplicity total used in his fixed modulus conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold satisfies the hypothesis. Nonintegral values are included by the real binder.",
+      "clause": "real-cutoff",
+      "conclusion": "The corresponding count must exceed the quotient at every cutoff satisfying the bound.",
+      "definitions": "The same real cutoff determines the bound for candidate indices and the final real quotient.",
+      "dependencies": "Lean compares the real cutoff with a numeral in the reals.",
+      "hypotheses": "Six million nine hundred forty-three thousand three hundred three is the threshold tabulated for thirteen.",
+      "nonvacuity": "The threshold itself is a real cutoff that satisfies the sole hypothesis.",
+      "quantifiers": "The universal binder covers all real cutoffs and the hypothesis restricts them by the inclusive lower bound.",
+      "scope_and_credit": "Both the universal claim and the numerical threshold are given in Sun’s Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural interval includes both endpoints. At a fractional cutoff the upper endpoint is its integer floor.",
+      "clause": "positive-integer-range",
+      "conclusion": "Filtering this interval before counting keeps precisely the source’s candidates satisfying the congruence.",
+      "definitions": "A positive integer is at most the real cutoff exactly when it is at most its natural floor.",
+      "dependencies": "The enumeration uses Mathlib’s natural floor and finite closed interval.",
+      "hypotheses": "The stated lower bound makes the real cutoff positive and the floor the intended natural upper endpoint.",
+      "nonvacuity": "The threshold exceeds one, so every candidate interval includes one before filtering.",
+      "quantifiers": "For each admissible real cutoff the interval enumerates all positive integers at or below it exactly once.",
+      "scope_and_credit": "Sun uses positive integer indices in this counting expression, with the cutoff as an upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the difference is one, which fails divisibility. A zero difference satisfies divisibility.",
+      "clause": "modulus-thirteen-filter",
+      "conclusion": "Exactly those indices congruent to their multiplicity totals modulo thirteen survive the filter.",
+      "definitions": "Both values are cast to the integers before subtraction and divisibility is tested on the resulting integer.",
+      "dependencies": "Natural prime factor lists provide the factor count, while integer subtraction and divisibility implement the congruence.",
+      "hypotheses": "The explicit natural binder agrees with the enumeration interval and the domain of the prime factor list.",
+      "nonvacuity": "Positive candidates, including one, occur at every admissible cutoff and the predicate imposes a substantive restriction.",
+      "quantifiers": "The integer divisibility test applies to each natural index in the interval for each admissible cutoff.",
+      "scope_and_credit": "The difference and fixed modulus come from Sun’s explicitly listed case on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. At fractional cutoffs the interval uses the floor and the quotient uses the cutoff itself.",
+      "clause": "strict-comparison",
+      "conclusion": "The quotient is strictly smaller than the cardinality, expressing Sun’s strict greater condition for the count.",
+      "definitions": "The cardinality is cast into the reals and the quotient divides the original real cutoff by thirteen.",
+      "dependencies": "Finite cardinality, its cast into the reals, and real division and order express the comparison.",
+      "hypotheses": "The threshold bounds the cutoff and the range and filter determine which indices contribute to the count.",
+      "nonvacuity": "Evaluating at the named threshold gives a definite comparison of a finite count and a real quotient.",
+      "quantifiers": "The comparison is required for every real cutoff subject to the inclusive lower bound.",
+      "scope_and_credit": "Sun places the case with modulus thirteen in the strictly greater branch of his computation-based conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9300522bc43746e9c908185072b6f0dd1fea2f9d1fc63c4d45c047e39fbe3382",
+  "repository": "lean4human/L4H-20261212-031402-E3F7-PrimeFactorCongruenceCountExceedsUniformShareModThirteen",
+  "reviewer_operation": "site-review-RqCXx1MeifFGp4f2lIqSU3znBuXbhDInDr5_WxPUU84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract of the fixed thirteenth arXiv version supplies the multiplicity convention and the paper uses positive natural indices. Conjecture One dot Two on page eight gives the signed difference, strict comparison, universal cutoff and exact threshold for modulus thirteen. The frozen target retains every one of those conditions and compares the cardinality with the quotient of the original real cutoff.",
+  "source_digest": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(k : ℤ) - (k.primeFactorsList.length : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following strict inequality hold for every real $x\\ge 6{,}943{,}303$?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, 6943303 ≤ x →\n    x / 13 <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff satisfies $x\\in\\mathbb{R}$ and $x\\ge 6{,}943{,}303$. The count ranges over positive integers $k$.",
+      "id": "positive-integer-range",
+      "lean_fragment": "((Finset.Icc 1 (Nat.floor x)).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ and } 13\\mid(k-\\Omega(k))\\}",
+      "id": "modulus-thirteen-filter",
+      "lean_fragment": "fun (k : ℕ) => (13 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ and } 13\\mid(k-\\Omega(k))\\}>\\frac{x}{13}.$$",
+      "id": "strict-comparison",
+      "lean_fragment": "x / 13 <\n      (((Finset.Icc 1 (Nat.floor x)).filter\n        (fun (k : ℕ) => (13 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-610238014b3ca02d6efba2249b4573586350d366",
+  "reading": {
+    "en": {
+      "contribution": "The formal target includes all real cutoffs from six million nine hundred forty-three thousand three hundred three, counts prime factors with multiplicity, and compares the selected count strictly with one thirteenth of the real cutoff.",
+      "credit": "Zhi-Wei Sun stated the conjecture and the cutoff for modulus thirteen on page eight of the thirteenth arXiv version of On a pair of zeta functions.",
+      "motivation": "Sun used computations to ask whether the count of positive integers that agree with their prime factor totals modulo thirteen always exceeds the uniform share from his stated cutoff onward.",
+      "statement": "Let $\\Omega(k)$ be the number of prime factors of the positive integer $k$, counted with multiplicity, with $\\Omega(1)=0$. Does the following strict inequality hold for every real $x\\ge 6{,}943{,}303$?\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ and } 13\\mid(k-\\Omega(k))\\}>\\frac{x}{13}.$$",
+      "title": "Sun’s conjecture on the prime factor congruence count modulo thirteen"
+    },
+    "zh": {
+      "contribution": "形式化对从六百九十四万三千三百零三起的每个实数截点，按重数统计素因子，并将筛选后的计数与实数截点的十三分之一作严格比较。",
+      "credit": "孙智伟在《一对泽塔函数》的 arXiv 预印本第十三版第八页提出这项猜想，并列出模十三情形的阈值。",
+      "motivation": "孙智伟依据计算提出，考察正整数与其按重数计的素因子个数模十三同余时，计数能否从给定阈值起始终严格超过均匀分布基准。",
+      "statement": "对正整数 $k$，令 $\\Omega(k)$ 为按重数计的素因子个数，并约定 $\\Omega(1)=0$。对每个实数 $x\\ge 6{,}943{,}303$，下列严格不等式是否成立？\n\n$$\\#\\{k\\in\\mathbb{Z}_{>0}: k\\le x \\text{ 且 } 13\\mid(k-\\Omega(k))\\}>\\frac{x}{13}.$$",
+      "title": "孙智伟关于模十三素因子同余计数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031402-E3F7-PrimeFactorCongruenceCountExceedsUniformShareModThirteen",
+  "review_scope": {
+    "boundary_cases": "The lower cutoff is included. An integral cutoff includes its endpoint. A fractional cutoff uses its floor for enumeration and the original real cutoff in the quotient.",
+    "correspondence": {
+      "conclusion": "The resulting cardinality, viewed as a real number, strictly exceeds one thirteenth of the real cutoff.",
+      "correspondence": "The closed interval from one to the natural floor enumerates exactly the candidate integers. The filter implements integer divisibility and the strict comparison places the real quotient on the smaller side.",
+      "definitions": "The prime factor list contains each occurrence of a prime. Its length is zero at one. The congruence is expressed as integer divisibility of the signed difference.",
+      "hypotheses": "The cutoff is any real number at least the stated threshold, and the candidate indices are positive integers at most that cutoff.",
+      "reviewer": "site-review-RqCXx1MeifFGp4f2lIqSU3znBuXbhDInDr5_WxPUU84",
+      "scope": "The target covers the modulus thirteen clause, with its own inclusive cutoff explicitly stated in Sun’s conjecture.",
+      "source_statement": "Sun defines the total prime factor count in the abstract. On page eight, he lists thirteen in the strict greater branch of Conjecture One dot Two and states its own cutoff."
+    },
+    "dependencies": "The Lean target uses Mathlib definitions for natural floor, finite interval, prime factor list, integer divisibility, cardinality and real casts.",
+    "domains": "The cutoff and comparison are real. The indices and factor totals are natural numbers. Both inputs to the subtraction are cast to the integers for divisibility.",
+    "nonvacuity": "The threshold satisfies the hypothesis and gives a finite interval that already contains one before the filter.",
+    "preparer": "site-publication-610238014b3ca02d6efba2249b4573586350d366",
+    "reviewer": "site-review-RqCXx1MeifFGp4f2lIqSU3znBuXbhDInDr5_WxPUU84",
+    "source_sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44",
+    "target_digest": "3a6ce1421038bf150d52890440d933e2eaac8a9165160d490f8cc4981a1b61d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section One, page eight, Conjecture One dot Two, the case of modulus thirteen. 第一节第八页，猜想一点二中模数为十三的情形。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the fixed-modulus inequality based on computations and gave the cutoff in the conjecture. 孙智伟依据计算提出该固定模数的不等式，并在猜想中给出阈值。",
+    "revision": "610238014b3ca02d6efba2249b4573586350d366",
+    "sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44"
+  },
+  "source_digest": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44",
+  "sources": {
+    "README.md": {
+      "sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 6943303 ≤ x →\n    x / 13 <\n      (((Finset.Icc 1 (Nat.floor x)).filter\n        (fun (k : ℕ) => (13 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "3a6ce1421038bf150d52890440d933e2eaac8a9165160d490f8cc4981a1b61d3"
+  },
+  "target_id": "proposition"
+}
