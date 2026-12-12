@@ -31,11 +31,11 @@
         "locator": "Section One, page eight, Conjecture One dot Two, the case of modulus thirteen. 第一节第八页，猜想一点二中模数为十三的情形。",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the fixed-modulus inequality based on computations and gave the cutoff in the conjecture. 孙智伟依据计算提出该固定模数的不等式，并在猜想中给出阈值。",
-        "revision": "e8cb2980464335ae90723cb50c8d1cd32908faf3",
-        "sha256": "b2b70628d4b00b510ec5ddf042d801f3e05153775a76959b1d1c12899735755f"
+        "revision": "610238014b3ca02d6efba2249b4573586350d366",
+        "sha256": "58ad42c7744b5ed9b1df93b9c4ff5db4edef1e69652033bf7e70bba1e7246f44"
       },
       "state": "preparing",
-      "target_digest": "f2049ed9dc0e30711076f8123c8b6e95b5aec47e65633d83ddfd38b200c6d46f"
+      "target_digest": "3a6ce1421038bf150d52890440d933e2eaac8a9165160d490f8cc4981a1b61d3"
     }
   }
 }
