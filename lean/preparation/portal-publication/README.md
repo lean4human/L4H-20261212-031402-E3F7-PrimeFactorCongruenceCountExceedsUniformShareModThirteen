@@ -21,3 +21,19 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     The cutoff satisfies $x\in\mathbb{R}$ and $x\ge 6{,}943{,}303$. The count ranges over positive integers $k$.
+
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Section One, page eight, Conjecture One dot Two, the case of modulus thirteen. 第一节第八页，猜想一点二中模数为十三的情形。
+
+Zhi-Wei Sun posed the fixed-modulus inequality based on computations and gave the cutoff in the conjecture. 孙智伟依据计算提出该固定模数的不等式，并在猜想中给出阈值。
+
+Previous manuscript commit: `e8cb2980464335ae90723cb50c8d1cd32908faf3`
+
+## 中文题面
+
+对正整数 $k$，令 $\Omega(k)$ 为按重数计的素因子个数，并约定 $\Omega(1)=0$。对每个实数 $x\ge 6{,}943{,}303$，下列严格不等式是否成立？
+
+$$\#\{k\in\mathbb{Z}_{>0}: k\le x \text{ 且 } 13\mid(k-\Omega(k))\}>\frac{x}{13}.$$
